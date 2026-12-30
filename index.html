@@ -1,549 +1,756 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HOME</title>
+    <title>Home</title>
     <link
       rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237cb894' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9.5L12 3l9 6.5'/%3E%3Cpath d='M5 10.5V20a1 1 0 0 0 1 1h3v-7h6v7h3a1 1 0 0 0 1-1v-9.5'/%3E%3C/svg%3E" />
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='16' cy='8' r='5' fill='%23ffb27a'/%3E%3Cpath d='M1 21L9 8l5 8 3-4 6 9z' fill='%237a4396'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"
       rel="stylesheet" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
     <style>
+      :root {
+        --ink: #fff;
+        --soft: rgba(255, 255, 255, 0.86);
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
-        font-family: "Inter", sans-serif;
       }
 
-      html,
-      body {
-        background: transparent;
+      html {
+        background: #1d2256;
       }
 
       body {
-        color: #ffffff;
         min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow-y: auto;
-        padding: 40px 20px;
+        display: grid;
+        grid-template-rows: 1fr auto;
+        gap: 28px;
+        padding: 32px clamp(22px, 6vw, 96px) 26px;
+        color: var(--ink);
+        font: 400 16px/1.4 "Hanken Grotesk", system-ui, sans-serif;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
       }
 
-      /* Logo HOME - simple & minimalis, pojok kiri atas */
-      .brand {
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 4px;
+        border-radius: 6px;
+      }
+
+      /* =====================================================
+         PEMANDANGAN (warnanya diatur script sesuai jam)
+         ===================================================== */
+      .scene {
         position: fixed;
-        top: 24px;
-        left: 30px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: #ffffff;
-        letter-spacing: 3px;
-        font-size: 13px;
-        font-weight: 600;
-        opacity: 0.85;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+        background: linear-gradient(var(--top), var(--mid) 58%, var(--low) 84%);
       }
 
-      .brand .dot {
-        width: 7px;
-        height: 7px;
+      .stars,
+      .clouds {
+        position: absolute;
+        inset: 0;
+        transition: opacity 0.6s;
+      }
+      .stars i {
+        position: absolute;
         border-radius: 50%;
-        background: #ffffff;
-        display: inline-block;
+        background: #fff;
+      }
+      .stars i:nth-child(4n) {
+        animation: twinkle 4s ease-in-out infinite alternate;
+        animation-delay: var(--d);
+      }
+      @keyframes twinkle {
+        to {
+          opacity: 0.1;
+        }
       }
 
-      .container {
-        text-align: center;
-        max-width: 620px;
-        width: 100%;
-        padding: 20px;
+      .shoot {
+        position: absolute;
+        left: 58%;
+        top: 9%;
+        width: 130px;
+        height: 1.5px;
+        background: linear-gradient(90deg, #fff, transparent);
+        rotate: -24deg;
+        opacity: 0;
+        animation: shoot 11s linear 4s infinite;
+      }
+      @keyframes shoot {
+        0% {
+          transform: translateX(160px);
+          opacity: 0;
+        }
+        2% {
+          opacity: 1;
+        }
+        7%,
+        100% {
+          transform: translateX(-420px);
+          opacity: 0;
+        }
+      }
+
+      .orb {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        width: 23vmin;
+        aspect-ratio: 1;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background: var(--orb);
+        box-shadow:
+          0 0 0 4vmin var(--halo),
+          0 0 0 9vmin var(--halo),
+          0 0 18vmin var(--glow);
+      }
+
+      .clouds svg {
+        position: absolute;
+        fill: #fff;
+        overflow: visible;
+        animation: float 120s linear infinite;
+      }
+      @keyframes float {
+        from {
+          transform: translateX(-30vw);
+        }
+        to {
+          transform: translateX(130vw);
+        }
+      }
+
+      .ridge {
+        position: absolute;
+        left: -50px;
+        bottom: 0;
+        animation: rise 1.6s var(--ease) backwards;
+      }
+      .ridge path {
+        transform: translateX(var(--shift, 0));
+      }
+      .ridge:nth-of-type(2) {
+        animation-delay: 0.1s;
+      }
+      .ridge:nth-of-type(3) {
+        animation-delay: 0.2s;
+      }
+      .ridge:nth-of-type(4) {
+        animation-delay: 0.3s;
+      }
+      @keyframes rise {
+        from {
+          transform: translateY(40%);
+        }
+      }
+
+      .flies i {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: #ffe9a0;
+        box-shadow: 0 0 10px 2px rgba(255, 220, 120, 0.7);
+        animation:
+          wander 9s ease-in-out infinite alternate,
+          blink 3.4s ease-in-out infinite alternate;
+        animation-delay: var(--d);
+      }
+      @keyframes wander {
+        to {
+          transform: translate(46px, -38px);
+        }
+      }
+      @keyframes blink {
+        from {
+          opacity: 0;
+        }
+      }
+
+      /* =====================================================
+         ISI
+         ===================================================== */
+      main {
+        align-self: center;
+        width: min(560px, 100%);
+      }
+      main > *,
+      footer > * {
+        animation: enter 1.1s var(--ease) backwards;
+        animation-delay: calc(var(--i) * 90ms + 200ms);
+      }
+      @keyframes enter {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
       }
 
       .greeting {
-        font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 4px;
-        color: rgba(255, 255, 255, 0.55);
-        margin-bottom: 6px;
-        font-weight: 500;
-      }
-
-      .clock-container {
-        display: flex;
-        align-items: baseline;
-        justify-content: center;
-        margin-bottom: 14px;
+        font-size: 22px;
+        font-weight: 400;
       }
 
       .time {
-        font-family: "Playfair Display", serif;
-        font-size: 76px;
-        font-weight: 400;
+        display: flex;
+        margin: 6px 0 0 -0.05em;
+        font-size: clamp(88px, min(24vw, 26vh), 210px);
+        font-weight: 300;
         line-height: 1;
-        letter-spacing: -2px;
-        color: #ffffff;
-        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+        user-select: none;
       }
-
-      .ampm {
-        font-size: 18px;
-        margin-left: 10px;
-        color: rgba(255, 255, 255, 0.55);
-        font-weight: 400;
+      .slot {
+        width: 0.57em;
+        height: 1em;
+        overflow: hidden;
+        text-align: center;
+      }
+      .strip {
+        display: block;
+        transition: transform 1s var(--ease);
+      }
+      .strip span {
+        display: block;
+        height: 1em;
+      }
+      .colon {
+        width: 0.26em;
+        text-align: center;
+        transform: translateY(-0.05em);
       }
 
       .date {
-        font-size: 13px;
-        color: rgba(255, 255, 255, 0.6);
-        margin-bottom: 16px;
-        letter-spacing: 0.5px;
-      }
-
-      /* Kutipan kecil di bawah tanggal */
-      .quote {
-        font-size: 12px;
-        font-style: italic;
-        color: rgba(255, 255, 255, 0.55);
-        max-width: 400px;
-        margin: 0 auto 28px auto;
-        line-height: 1.5;
-      }
-
-      .quote .quote-author {
-        display: block;
-        margin-top: 6px;
-        font-style: normal;
-        font-size: 10px;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.4);
-      }
-
-      .search-form {
-        width: 100%;
-        margin-bottom: 12px;
-      }
-
-      .search-box {
-        width: 100%;
-        background: rgba(255, 255, 255, 0.06);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        padding: 14px 20px;
-        border-radius: 30px;
-        color: #fff;
-        font-size: 14px;
-        outline: none;
-        transition: all 0.3s ease;
-        text-align: left;
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        cursor: text;
-      }
-
-      .search-box:hover {
-        background: rgba(255, 255, 255, 0.08);
-        border-color: rgba(255, 255, 255, 0.16);
-      }
-
-      .search-box.focused {
-        background: rgba(255, 255, 255, 0.1);
-        border-color: rgba(255, 255, 255, 0.24);
-        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
-      }
-
-      .search-box i {
-        color: rgba(255, 255, 255, 0.45);
-        margin-right: 12px;
-        transition: color 0.2s ease;
-        cursor: pointer;
-      }
-
-      .search-box.focused i {
-        color: #ffffff;
-      }
-
-      .search-box input {
-        background: transparent;
-        border: none;
-        outline: none;
-        color: #fff;
-        width: 100%;
-        font-size: 14px;
-      }
-
-      .search-box input::placeholder {
-        color: rgba(255, 255, 255, 0.35);
-      }
-
-      .search-engines {
-        display: flex;
-        justify-content: center;
-        gap: 15px;
-        margin-bottom: 32px;
-      }
-
-      .engine-tag {
-        font-size: 11px;
-        color: rgba(255, 255, 255, 0.45);
-        background: none;
-        border: none;
-        cursor: pointer;
-        font-family: "Inter", sans-serif;
-        padding: 4px 2px;
-        transition:
-          color 0.2s ease,
-          transform 0.15s ease;
-      }
-
-      .engine-tag.active {
-        color: #ffffff;
-        font-weight: 600;
-      }
-
-      .engine-tag:hover {
-        color: rgba(255, 255, 255, 0.8);
-        transform: translateY(-1px);
-      }
-
-      /* Kalender mini */
-      .calendar {
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        border-radius: 18px;
-        padding: 18px 20px 20px;
-        max-width: 300px;
-        margin: 0 auto;
-      }
-
-      .calendar-header {
-        font-size: 12px;
-        letter-spacing: 1px;
-        color: #ffffff;
-        opacity: 0.85;
-        margin-bottom: 12px;
-        font-weight: 500;
-        text-transform: uppercase;
-      }
-
-      .cal-grid {
-        display: grid;
-        grid-template-columns: repeat(7, 1fr);
-        gap: 4px;
-      }
-
-      .cal-day-label {
-        font-size: 10px;
-        color: rgba(255, 255, 255, 0.35);
-        padding: 4px 0;
-      }
-
-      .cal-cell {
-        font-size: 11px;
-        color: rgba(255, 255, 255, 0.7);
-        padding: 6px 0;
-        border-radius: 8px;
-      }
-
-      .cal-cell.today {
-        background: #ffffff;
-        color: #0d0d0d;
-        font-weight: 600;
-      }
-
-      .cal-cell.empty {
-        visibility: hidden;
-      }
-
-      /* Dock shortcut - dipindah ke bawah layar */
-      .shortcuts {
-        position: fixed;
-        bottom: 26px;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        justify-content: center;
         gap: 10px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        padding: 10px;
-        border-radius: 20px;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-      }
-
-      .shortcut-card {
-        background: rgba(255, 255, 255, 0.03);
-        width: 56px;
-        height: 56px;
-        border-radius: 12px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-decoration: none;
-        color: #fff;
-        transition: all 0.2s ease;
-      }
-
-      .shortcut-card:hover {
-        background: rgba(255, 255, 255, 0.09);
-        transform: translateY(-3px);
-      }
-
-      .shortcut-card i {
+        margin-top: 8px;
         font-size: 18px;
-        margin-bottom: 5px;
+        color: var(--soft);
+      }
+      .date i {
+        font-size: 11px;
+        transition: rotate 0.5s var(--spring);
+      }
+      .date[aria-expanded="true"] i {
+        rotate: 180deg;
+      }
+      .date:hover {
+        color: var(--ink);
       }
 
-      .shortcut-card.github i {
-        color: #ffffff;
+      .cal-wrap {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition:
+          grid-template-rows 0.6s var(--ease),
+          opacity 0.35s;
       }
-      .shortcut-card.youtube i {
-        color: #ff0000;
+      .cal-wrap.open {
+        grid-template-rows: 1fr;
+        opacity: 1;
       }
-      .shortcut-card.gmail i {
-        color: #ea4335;
+      .cal-clip {
+        overflow: hidden;
       }
-      .shortcut-card.reddit i {
-        color: #ff4500;
+      .cal {
+        display: grid;
+        grid-template-columns: repeat(7, 34px);
+        margin-left: -9px;
+        padding-top: 12px;
+        font-size: 14px;
+        line-height: 26px;
+        text-align: center;
+        color: var(--soft);
+        font-variant-numeric: tabular-nums;
       }
-      .shortcut-card.gemini i {
-        color: #4285f4;
-      }
-      .shortcut-card.claude i {
-        color: #d97706;
+      .cal .today {
+        border-radius: 13px;
+        background: #fff;
+        color: #1d2256;
+        font-weight: 500;
       }
 
-      .shortcut-card span {
-        font-size: 8px;
-        color: rgba(255, 255, 255, 0.55);
-        font-weight: 400;
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 30px;
+        padding: 6px 8px 6px 20px;
+        border-radius: 29px;
+        background: rgba(8, 10, 36, 0.34);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        transition:
+          background 0.3s,
+          box-shadow 0.4s;
+      }
+      .search:focus-within {
+        background: rgba(8, 10, 36, 0.5);
+        box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75);
+      }
+      .search input {
+        flex: 1;
+        min-width: 0;
+        height: 46px;
+        font-size: 17px;
+        outline: none;
+      }
+      .search input::placeholder {
+        color: var(--soft);
+        opacity: 1;
+      }
+      .engine {
+        height: 42px;
+        padding: 0 18px;
+        border-radius: 21px;
+        font-size: 14px;
+        font-weight: 500;
+        background: rgba(255, 255, 255, 0.16);
+        transition: background 0.25s;
+      }
+      .engine:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+      .engine span {
+        display: block;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 48px;
+      }
+
+      nav {
+        display: flex;
+        gap: 6px;
+        margin-left: -14px;
+      }
+      nav a {
+        display: grid;
+        justify-items: center;
+        gap: 7px;
+        width: 72px;
+        padding: 8px 0;
+        color: var(--ink);
+        font-size: 13px;
+        text-decoration: none;
+      }
+      nav i {
+        font-size: 23px;
+        transition: transform 0.45s var(--spring);
+      }
+      nav a:hover i {
+        transform: translateY(-6px) scale(1.18);
+      }
+
+      blockquote {
+        max-width: 340px;
+        padding-bottom: 8px;
+        font-size: 15px;
+        text-align: right;
+        text-wrap: balance;
+      }
+      cite {
+        display: block;
+        margin-top: 4px;
+        font-size: 13px;
+        font-style: normal;
+        color: var(--soft);
+      }
+
+      @media (max-width: 1100px) {
+        .orb {
+          left: 82vw;
+          top: 13vh;
+          width: 16vmin;
+        }
+      }
+      @media (max-width: 860px) {
+        blockquote {
+          display: none;
+        }
+        nav {
+          flex: 1;
+          gap: 0;
+          margin: 0 -8px;
+        }
+        nav a {
+          flex: 1;
+          width: auto;
+          font-size: 12px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before {
+          animation: none !important;
+          transition: none !important;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="brand">
-      <span class="dot"></span>
-      HOME
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="stars" id="stars"></div>
+      <div class="orb"></div>
+      <div class="clouds" id="clouds"></div>
+      <div id="ridges"></div>
+      <div class="flies" id="flies"></div>
     </div>
 
-    <div class="container">
-      <div class="greeting" id="greeting">GOOD AFTERNOON</div>
-
-      <div class="clock-container">
-        <div class="time" id="time">00:00</div>
-        <div class="ampm" id="ampm">PM</div>
-      </div>
-
-      <div class="date" id="date">Monday, July 27</div>
-
-      <div class="quote">
-        "Every action you take is a vote for the type of person you wish to
-        become"
-        <span class="quote-author">Hanif Auliya</span>
-      </div>
-
-      <form class="search-form" id="searchForm">
-        <div class="search-box" id="searchBox">
-          <i class="fa-solid fa-magnifying-glass" id="searchIcon"></i>
-          <input
-            type="text"
-            name="q"
-            id="searchInput"
-            placeholder="Search the web, or jump to a site"
-            autocomplete="off"
-            autofocus />
+    <main>
+      <p class="greeting" id="greeting" style="--i: 0"></p>
+      <div class="time" id="time" role="img" style="--i: 1"></div>
+      <div style="--i: 2">
+        <button class="date" id="date" aria-expanded="false" aria-controls="calWrap">
+          <span id="dateText"></span><i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="cal-wrap" id="calWrap">
+          <div class="cal-clip"><div class="cal" id="cal"></div></div>
         </div>
+      </div>
+      <form class="search" id="search" style="--i: 3">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          id="q"
+          type="text"
+          placeholder="Search or type a site"
+          aria-label="Search or type a site"
+          autocomplete="off"
+          spellcheck="false"
+          autofocus />
+        <button type="button" class="engine" id="engine" title="Change search engine"></button>
       </form>
+    </main>
 
-      <div class="search-engines" id="searchEngines">
-        <button type="button" class="engine-tag" data-engine="brave">
-          Brave
-        </button>
-        <button type="button" class="engine-tag active" data-engine="google">
-          Google
-        </button>
-        <button type="button" class="engine-tag" data-engine="duckduckgo">
-          DuckDuckGo
-        </button>
-      </div>
-
-      <div class="calendar">
-        <div class="calendar-header" id="calMonth">Month Year</div>
-        <div class="cal-grid" id="calGrid"></div>
-      </div>
-    </div>
-
-    <div class="shortcuts">
-      <a href="https://github.com" class="shortcut-card github">
-        <i class="fa-brands fa-github"></i>
-        <span>GitHub</span>
-      </a>
-      <a href="https://youtube.com" class="shortcut-card youtube">
-        <i class="fa-brands fa-youtube"></i>
-        <span>YouTube</span>
-      </a>
-      <a href="https://mail.google.com" class="shortcut-card gmail">
-        <i class="fa-solid fa-envelope"></i>
-        <span>Gmail</span>
-      </a>
-      <a href="https://reddit.com" class="shortcut-card reddit">
-        <i class="fa-brands fa-reddit"></i>
-        <span>Reddit</span>
-      </a>
-      <a href="https://gemini.google.com" class="shortcut-card gemini">
-        <i class="fa-solid fa-wand-magic-sparkles"></i>
-        <span>Gemini</span>
-      </a>
-      <a href="https://claude.ai" class="shortcut-card claude">
-        <i class="fa-solid fa-brain"></i>
-        <span>Claude</span>
-      </a>
-    </div>
+    <footer>
+      <nav aria-label="Shortcuts" style="--i: 5">
+        <a href="https://github.com"><i class="fa-brands fa-github"></i>GitHub</a>
+        <a href="https://youtube.com"><i class="fa-brands fa-youtube"></i>YouTube</a>
+        <a href="https://mail.google.com"><i class="fa-solid fa-envelope"></i>Gmail</a>
+        <a href="https://reddit.com"><i class="fa-brands fa-reddit-alien"></i>Reddit</a>
+        <a href="https://gemini.google.com"><i class="fa-solid fa-wand-magic-sparkles"></i>Gemini</a>
+        <a href="https://claude.ai"><i class="fa-solid fa-brain"></i>Claude</a>
+      </nav>
+      <blockquote style="--i: 6">
+        Every action you take is a vote for the type of person you wish to become
+        <cite>Hanif Auliya</cite>
+      </blockquote>
+    </footer>
 
     <script>
-      function updateWidget() {
-        const now = new Date();
+      /* ==== PENGATURAN ==== */
+      const NAME = "Hanif";
+      // jam, warna langit atas, tengah, bawah
+      const SKY = [
+        [0, "#080b24", "#1d2256", "#5a4499"],
+        [4.5, "#10123a", "#3a2a6e", "#a05a9c"],
+        [6, "#3b3a7a", "#a8486f", "#ffb27a"],
+        [8.5, "#1d63a8", "#2a75b4", "#a6d8ec"],
+        [13, "#1a56b4", "#2b6fc4", "#9fd0f2"],
+        [16, "#245aa8", "#4a6cae", "#f2c38a"],
+        [18, "#2e2a6b", "#b5413f", "#ffab4a"],
+        [19.5, "#1a1748", "#6e2a68", "#e0686a"],
+        [21, "#0e1038", "#2f2468", "#86489c"],
+        [24, "#080b24", "#1d2256", "#5a4499"],
+      ];
 
-        let hours = now.getHours();
-        let minutes = now.getMinutes();
-        const ampm = hours >= 12 ? "PM" : "AM";
+      const $ = (id) => document.getElementById(id);
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const rand = (a, b) => a + Math.random() * (b - a);
 
-        hours = hours % 12;
-        hours = hours ? hours : 12;
-        minutes = minutes < 10 ? "0" + minutes : minutes;
-
-        document.getElementById("time").textContent = `${hours}:${minutes}`;
-        document.getElementById("ampm").textContent = ampm;
-
-        const realHours = now.getHours();
-        let greetingText = "GOOD AFTERNOON";
-        if (realHours >= 5 && realHours < 12) {
-          greetingText = "GOOD MORNING";
-        } else if (realHours >= 12 && realHours < 18) {
-          greetingText = "GOOD AFTERNOON";
-        } else {
-          greetingText = "GOOD EVENING";
-        }
-        document.getElementById("greeting").textContent = greetingText;
-
-        const options = { weekday: "long", month: "long", day: "numeric" };
-        const dateText = now.toLocaleDateString("en-US", options);
-        document.getElementById("date").textContent = dateText;
-      }
-
-      setInterval(updateWidget, 1000);
-      updateWidget();
-
-      // ==== KALENDER MINI ====
-      function buildCalendar() {
-        const now = new Date();
-        const year = now.getFullYear();
-        const month = now.getMonth();
-        const firstDay = new Date(year, month, 1).getDay();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const monthName = now.toLocaleDateString("en-US", {
-          month: "long",
-          year: "numeric",
-        });
-
-        document.getElementById("calMonth").textContent = monthName;
-
-        const grid = document.getElementById("calGrid");
-        grid.innerHTML = "";
-
-        ["S", "M", "T", "W", "T", "F", "S"].forEach((d) => {
-          const el = document.createElement("div");
-          el.className = "cal-day-label";
-          el.textContent = d;
-          grid.appendChild(el);
-        });
-
-        for (let i = 0; i < firstDay; i++) {
-          const empty = document.createElement("div");
-          empty.className = "cal-cell empty";
-          grid.appendChild(empty);
-        }
-
-        for (let d = 1; d <= daysInMonth; d++) {
-          const cell = document.createElement("div");
-          cell.className = "cal-cell";
-          if (d === now.getDate()) cell.classList.add("today");
-          cell.textContent = d;
-          grid.appendChild(cell);
-        }
-      }
-
-      buildCalendar();
-
-      // ==== SEARCH ENGINE SWITCHER ====
-      const engines = {
-        google: { url: "https://www.google.com/search", param: "q" },
-        brave: { url: "https://search.brave.com/search", param: "q" },
-        duckduckgo: { url: "https://duckduckgo.com/", param: "q" },
+      // coba waktu lain: buka home.html?hour=17.5
+      const forced = parseFloat(new URLSearchParams(location.search).get("hour"));
+      const hourNow = () => {
+        if (!Number.isNaN(forced)) return forced;
+        const d = new Date();
+        return d.getHours() + d.getMinutes() / 60;
       };
 
-      let activeEngine = "google";
+      /* ==== WARNA LANGIT ==== */
+      const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+      const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+      const css = (c) => `rgb(${c.map(Math.round)})`;
+      const scene = $("scene");
 
-      const searchForm = document.getElementById("searchForm");
-      const searchInput = document.getElementById("searchInput");
-      const searchBox = document.getElementById("searchBox");
-      const searchIcon = document.getElementById("searchIcon");
-      const engineButtons = document.querySelectorAll(".engine-tag");
+      function paint(hour) {
+        const h = ((hour % 24) + 24) % 24;
+        const n = SKY.findIndex((s) => s[0] > h);
+        const [a, b] = [SKY[n - 1], SKY[n]];
+        const t = (h - a[0]) / (b[0] - a[0]);
+        const [top, mid, low] = [1, 2, 3].map((i) => mix(rgb(a[i]), rgb(b[i]), t));
+        const set = (k, v) => scene.style.setProperty(k, v);
+        set("--top", css(top));
+        set("--mid", css(mid));
+        set("--low", css(low));
 
-      engineButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          engineButtons.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          activeEngine = btn.dataset.engine;
-          searchInput.focus();
-        });
-      });
+        // gunung: yang jauh menyatu dengan langit, yang dekat gelap
+        const haze = mix(mid, low, 0.3);
+        const dark = mix(top, [6, 8, 22], 0.62);
+        [0.2, 0.46, 0.74, 1].forEach((k, i) => set(`--r${i}`, css(mix(haze, dark, k))));
 
-      function doSearch() {
-        const query = searchInput.value.trim();
-        if (!query) {
-          searchInput.focus();
-          return;
-        }
-        const looksLikeUrl =
-          /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/.*)?$/i.test(query);
-        if (looksLikeUrl) {
-          const url = query.startsWith("http") ? query : `https://${query}`;
-          window.location.href = url;
-          return;
-        }
-        const engine = engines[activeEngine];
-        const target = `${engine.url}?${engine.param}=${encodeURIComponent(query)}`;
-        window.location.href = target;
+        // matahari 06-18, bulan 18-06
+        const day = h >= 6 && h < 18;
+        const arc = ((h + 18) % 12) / 12;
+        const up = Math.sin(Math.PI * arc);
+        set("--x", `${68 + arc * 20}vw`);
+        set("--y", `${84 - up * 60}vh`);
+        set("--orb", css(day ? mix([255, 154, 77], [255, 236, 178], up) : mix([255, 217, 194], [243, 240, 255], up)));
+        set("--glow", day ? "rgba(255,205,120,.6)" : "rgba(205,195,255,.35)");
+        set("--halo", day ? "rgba(255,225,160,.1)" : "rgba(220,215,255,.045)");
+
+        const night = h < 5 || h > 20 ? 1 : h < 6 ? 6 - h : h > 19 ? h - 19 : 0;
+        $("stars").style.opacity = night;
+        $("flies").style.opacity = night;
+        $("clouds").style.opacity = 0.26 - night * 0.2;
       }
 
-      searchForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        doSearch();
+      /* ==== BINTANG, AWAN, KUNANG-KUNANG ==== */
+      $("stars").innerHTML =
+        Array.from({ length: 110 }, () => {
+          const s = rand(1, 2.6);
+          return `<i style="left:${rand(0, 100)}%;top:${rand(0, 62)}%;width:${s}px;height:${s}px;opacity:${rand(0.25, 0.95)};--d:${rand(-4, 0)}s"></i>`;
+        }).join("") + '<div class="shoot"></div>';
+
+      $("clouds").innerHTML = [
+        [8, 230, 150, -20],
+        [20, 320, 210, -120],
+        [33, 190, 170, -75],
+        [13, 160, 190, -160],
+      ]
+        .map(
+          ([top, w, dur, delay]) =>
+            `<svg viewBox="0 0 200 60" width="${w}" style="top:${top}%;animation-duration:${dur}s;animation-delay:${delay}s"><path d="M22 60a20 20 0 0 1 0-40 14 14 0 0 1 8 2 34 34 0 0 1 64-6 26 26 0 0 1 44 10 18 18 0 0 1 26 2 16 16 0 1 1 14 32z"/></svg>`,
+        )
+        .join("");
+
+      $("flies").innerHTML = Array.from(
+        { length: 16 },
+        () => `<i style="left:${rand(2, 96)}%;top:${rand(74, 95)}%;--d:${rand(-9, 0)}s"></i>`,
+      ).join("");
+
+      /* ==== GUNUNG & PINUS ==== */
+      const LAYERS = [
+        { base: 0.38, amp: 0.13, freq: 1.5, seed: 1.3, depth: 6 },
+        { base: 0.29, amp: 0.1, freq: 2.3, seed: 4.1, depth: 13 },
+        { base: 0.2, amp: 0.06, freq: 2.9, seed: 7.7, depth: 24, tree: [12, 26] },
+        { base: 0.115, amp: 0.035, freq: 2.1, seed: 2.6, depth: 40, tree: [28, 64] },
+      ];
+
+      function pine(x, y, h) {
+        const w = h * 0.42;
+        return [0, 0.26, 0.52]
+          .map((o, i) => {
+            const half = (w / 2) * (0.5 + i * 0.25);
+            return `M${x} ${y - h + o * h}l${half} ${h * 0.46}h${-2 * half}z`;
+          })
+          .join("");
+      }
+
+      function drawRidges() {
+        const W = innerWidth + 100;
+        const H = innerHeight;
+        $("ridges").innerHTML = LAYERS.map((l, i) => {
+          // pseudo-acak tetap, supaya bentuk gunung selalu sama
+          let s = l.seed * 1000;
+          const rnd = () => ((s = (s * 16807) % 2147483647) % 1000) / 1000;
+          const height = (x) => {
+            const u = (x / 1400) * Math.PI * l.freq + l.seed;
+            const peak = 1 - Math.abs(Math.sin(u)) * 1.1;
+            const rough = Math.sin(u * 3.7) * 0.28 + Math.sin(u * 9.1) * 0.1 + Math.sin(u * 21) * 0.035;
+            return H * (l.base + l.amp * (peak + rough));
+          };
+          const top = H * 0.7;
+          let d = `M0 ${top}`;
+          for (let x = 0; x <= W; x += 8) d += `L${x} ${(top - height(x)).toFixed(1)}`;
+          d += `L${W} ${top}z`;
+          if (l.tree)
+            for (let x = 0; x < W; x += l.tree[0] * (0.35 + rnd() * 0.7)) {
+              const size = l.tree[0] + rnd() * (l.tree[1] - l.tree[0]);
+              d += pine(Math.round(x), Math.round(top - height(x) + size * 0.2), Math.round(size));
+            }
+          return `<svg class="ridge" width="${W}" height="${top}"><path style="fill:var(--r${i})" d="${d}"/></svg>`;
+        }).join("");
+      }
+      drawRidges();
+      addEventListener("resize", drawRidges);
+
+      // kedalaman: tiap lapisan bergeser beda jauh mengikuti kursor
+      if (!calm) {
+        let goal = 0;
+        let pos = 0;
+        let moving = false;
+        const glide = () => {
+          pos += (goal - pos) * 0.06;
+          document
+            .querySelectorAll(".ridge path")
+            .forEach((p, i) => p.style.setProperty("--shift", `${(-pos * LAYERS[i].depth).toFixed(2)}px`));
+          moving = Math.abs(goal - pos) > 0.002;
+          if (moving) requestAnimationFrame(glide);
+        };
+        addEventListener("pointermove", (e) => {
+          goal = (e.clientX / innerWidth) * 2 - 1;
+          if (!moving) {
+            moving = true;
+            requestAnimationFrame(glide);
+          }
+        });
+      }
+
+      // saat dibuka, langit bergerak dari 4 jam lalu ke sekarang
+      let sweeping = !calm;
+      if (calm) paint(hourNow());
+      else {
+        const t0 = performance.now();
+        paint(hourNow() - 4);
+        requestAnimationFrame(function sweep(t) {
+          const k = Math.min(1, Math.max(0, (t - t0) / 2400));
+          paint(hourNow() - 4 * Math.pow(1 - k, 4));
+          if (k < 1) requestAnimationFrame(sweep);
+          else sweeping = false;
+        });
+      }
+
+      /* ==== JAM, SAPAAN, KALENDER ==== */
+      const timeEl = $("time");
+      const DIGITS = [...Array(10).keys()].map((n) => `<span>${n}</span>`).join("");
+      let strips = [];
+
+      function showTime(text) {
+        const digits = text.replace(":", "");
+        if (strips.length !== digits.length) {
+          timeEl.innerHTML = [...text]
+            .map((c) =>
+              c === ":"
+                ? '<span class="colon">:</span>'
+                : `<span class="slot"><span class="strip">${DIGITS}</span></span>`,
+            )
+            .join("");
+          strips = [...timeEl.querySelectorAll(".strip")];
+          void timeEl.offsetHeight;
+        }
+        strips.forEach((s, i) => (s.style.transform = `translateY(${-digits[i] * 10}%)`));
+        timeEl.setAttribute("aria-label", text);
+      }
+
+      let shownDay = "";
+      function showDay(now) {
+        if (shownDay === now.toDateString()) return;
+        shownDay = now.toDateString();
+        $("dateText").textContent = now.toLocaleDateString("en-US", {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+        });
+        const [y, m] = [now.getFullYear(), now.getMonth()];
+        const cells = [..."SMTWTFS", ...Array(new Date(y, m, 1).getDay()).fill("")];
+        for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++) cells.push(d);
+        $("cal").innerHTML = cells
+          .map((c) => `<span${c === now.getDate() ? ' class="today"' : ""}>${c}</span>`)
+          .join("");
+      }
+
+      $("date").addEventListener("click", () => {
+        $("date").setAttribute("aria-expanded", $("calWrap").classList.toggle("open"));
       });
 
-      searchIcon.addEventListener("click", doSearch);
+      function tick() {
+        const now = new Date();
+        const h = now.getHours();
+        showTime(`${h % 12 || 12}:${String(now.getMinutes()).padStart(2, "0")}`);
+        showDay(now);
+        const part = h >= 5 && h < 12 ? "morning" : h >= 12 && h < 18 ? "afternoon" : "evening";
+        $("greeting").textContent = `Good ${part}, ${NAME}`;
+        if (!sweeping) paint(hourNow());
+        setTimeout(tick, 1000 - now.getMilliseconds());
+      }
+      tick();
 
-      searchInput.addEventListener("focus", () =>
-        searchBox.classList.add("focused"),
-      );
-      searchInput.addEventListener("blur", () =>
-        searchBox.classList.remove("focused"),
-      );
+      /* ==== PENCARIAN ==== */
+      const ENGINES = [
+        ["Google", "https://www.google.com/search?q="],
+        ["Brave", "https://search.brave.com/search?q="],
+        ["DuckDuckGo", "https://duckduckgo.com/?q="],
+      ];
+      let current = 0;
+      try {
+        current = Math.max(0, ENGINES.findIndex(([n]) => n === localStorage.getItem("home.engineName")));
+      } catch {}
+
+      function showEngine(animate) {
+        const label = document.createElement("span");
+        label.textContent = ENGINES[current][0];
+        $("engine").replaceChildren(label);
+        if (animate && !calm)
+          label.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], {
+            duration: 450,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+          });
+      }
+      showEngine(false);
+
+      $("engine").addEventListener("click", () => {
+        current = (current + 1) % ENGINES.length;
+        showEngine(true);
+        try {
+          localStorage.setItem("home.engineName", ENGINES[current][0]);
+        } catch {}
+        $("q").focus();
+      });
+
+      $("search").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = $("q").value.trim();
+        if (!q) return;
+        const isUrl = /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(:\d+)?(\/\S*)?$/i.test(q);
+        location.href = isUrl
+          ? /^https?:/i.test(q)
+            ? q
+            : `https://${q}`
+          : ENGINES[current][1] + encodeURIComponent(q);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== $("q")) {
+          e.preventDefault();
+          $("q").focus();
+        }
+      });
     </script>
   </body>
 </html>
